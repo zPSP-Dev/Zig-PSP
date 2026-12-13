@@ -270,7 +270,7 @@ pub const ScePspUnion128 = extern union {
 };
 
 // See also: https://github.com/hrydgard/ppsspp/issues/17464
-pub const PspCtrlButtons = packed struct(u32) {
+pub const PspCtrlButtons = bitpack struct(u32) {
     select: u1,
     l3: u1, // Available on devkits when connecting a dualshock controller
     r3: u1,
@@ -309,7 +309,7 @@ pub const PspCtrlButtons = packed struct(u32) {
     unknown_b28_31: u4,
 };
 
-pub const SceCtrlData = packed struct(u128) {
+pub const SceCtrlData = bitpack struct(u128) {
     timeStamp: u32,
     buttons: PspCtrlButtons,
     Lx: u8,

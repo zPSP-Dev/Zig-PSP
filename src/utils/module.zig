@@ -229,7 +229,7 @@ fn intToString(int: u32, buf: []u8) ![]const u8 {
     return try std.fmt.bufPrint(buf, "{}", .{int});
 }
 
-const ModuleAttributes = packed struct(u16) {
+const ModuleAttributes = bitpack struct(u16) {
     no_stop: bool = false, // PSP_MODULE_NO_STOP
     single_load: bool = false, // PSP_MODULE_SINGLE_LOAD
     single_start: bool = false, // PSP_MODULE_SINGLE_START

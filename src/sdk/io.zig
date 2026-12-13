@@ -20,7 +20,7 @@ pub const SceIoDirent = c.types.SceIoDirent;
 
 // -- Enums --------------------------------------------------------------
 
-pub const OpenFlags = packed struct(u32) {
+pub const OpenFlags = bitpack struct(u32) {
     read: bool = false,
     write: bool = false,
     nblock: bool = false,

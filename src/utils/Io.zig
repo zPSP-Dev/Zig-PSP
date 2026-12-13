@@ -117,7 +117,6 @@ pub const vtable: Io.VTable = .{
     .random = random,
     .randomSecure = randomSecure,
     .netListenIp = netListenIp,
-    .netAccept = netAccept,
     .netBindIp = netBindIp,
     .netConnectIp = netConnectIp,
     .netListenUnix = netListenUnix,
@@ -987,6 +986,7 @@ fn operate(_: ?*anyopaque, op: Io.Operation) Io.Cancelable!Io.Operation.Result {
         .device_io_control => @panic("Io.operate: Device io_ctl Not Implemented"),
         .net_receive => @panic("Io.operate: net_receive Not Implemented"),
         .net_send => |o| return .{ .net_send = netSend(o) },
+        .net_accept => |o| return .{ .net_accept = netAccept(o) },
         .net_read => |o| return .{ .net_read = netRead(o) },
         .net_write => |o| return .{ .net_write = netWrite(o) },
         .file_read_streaming => |r| {
@@ -1877,17 +1877,6 @@ fn netListenIp(_: ?*anyopaque, addr: *const net.IpAddress, options: net.IpAddres
     };
 }
 
-fn netAccept(_: ?*anyopaque, handle: net.Socket.Handle, _: net.Server.AcceptOptions) net.Server.AcceptError!net.Socket {
-    var client_sa: psp_net.sockaddr_in = undefined;
-    var sa_len: psp_net.socklen_t = @sizeOf(psp_net.sockaddr_in);
-    const client_fd = psp_net.inet_accept(handle, &client_sa, &sa_len) catch
-        return error.ConnectionAborted;
-    return .{
-        .handle = client_fd,
-        .address = sockaddrToIpAddress(&client_sa),
-    };
-}
-
 fn netBindIp(_: ?*anyopaque, addr: *const net.IpAddress, options: net.IpAddress.BindOptions) net.IpAddress.BindError!net.Socket {
     const sock_type = socketModeToType(options.mode);
     const fd = psp_net.inet_socket(net_utils.AF_INET, sock_type, 0) catch
@@ -1954,6 +1943,17 @@ fn netSend(o: Io.Operation.NetSend) Io.Operation.NetSend.Result {
         total += sent;
     }
     return .{ null, total };
+}
+
+fn netAccept(o: Io.Operation.NetAccept) Io.Operation.NetAccept.Result {
+    var client_sa: psp_net.sockaddr_in = undefined;
+    var sa_len: psp_net.socklen_t = @sizeOf(psp_net.sockaddr_in);
+    const client_fd = psp_net.inet_accept(o.socket_handle, &client_sa, &sa_len) catch
+        return error.ConnectionAborted;
+    return .{
+        .handle = client_fd,
+        .address = sockaddrToIpAddress(&client_sa),
+    };
 }
 
 fn netRead(o: Io.Operation.NetRead) Io.Operation.NetRead.Result {

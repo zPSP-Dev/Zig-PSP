@@ -19,7 +19,7 @@ comptime {
 
 var display_list: [0x40000]u32 align(16) = @splat(0);
 
-const Vertex = packed struct {
+const Vertex = bitpack struct {
     u: f32,
     v: f32,
     c: u32,

@@ -48,7 +48,7 @@ pub const SplineEdges = enum(u2) {
     open_open = 3,
 };
 
-pub const ClearFlags = packed struct(u3) {
+pub const ClearFlags = bitpack struct(u3) {
     color: bool = false,
     stencil: bool = false,
     depth: bool = false,
