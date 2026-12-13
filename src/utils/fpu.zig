@@ -16,7 +16,7 @@ pub const RoundMode = enum(u2) {
 
 // Bit-exact mirror of MIPS Allegrex FCR31. Field order matches ascending
 // bit position (Zig packed structs lay out the first field at bit 0).
-pub const FCR31 = packed struct(u32) {
+pub const FCR31 = bitpack struct(u32) {
     rm: RoundMode = .nearest,
 
     flag_inexact: bool = false,

@@ -137,7 +137,7 @@ fn findTransitiveImport(root: *std.Build.Module, name: []const u8) ?*std.Build.M
     var visited: Set = .empty;
     defer visited.deinit(root.owner.allocator);
     // Seed with root's direct imports
-    var queue: std.ArrayListUnmanaged(*std.Build.Module) = .empty;
+    var queue: std.ArrayList(*std.Build.Module) = .empty;
     defer queue.deinit(root.owner.allocator);
     queue.appendSlice(root.owner.allocator, root.import_table.values()) catch @panic("OOM");
     while (queue.items.len > 0) {

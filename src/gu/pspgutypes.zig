@@ -280,7 +280,7 @@ pub const GuSignalBehavior = enum(c_int) {
     Continue = 2,
 };
 
-pub const GuClearFlags = packed struct(u3) {
+pub const GuClearFlags = bitpack struct(u3) {
     color: bool = false,
     stencil: bool = false,
     depth: bool = false,
@@ -294,7 +294,7 @@ pub const GuLightBitFlags = enum(c_int) {
     DiffuseSpecular = 6,
 };
 
-pub const VertexType = packed struct(u24) {
+pub const VertexType = bitpack struct(u24) {
     uv: enum(u2) {
         None = 0,
         Texture8Bit = 1,

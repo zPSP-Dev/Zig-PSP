@@ -231,7 +231,7 @@ pub const TextureLevel = types.TextureLevel;
 pub const SplineEdges = types.SplineEdges;
 pub const ClearFlags = types.ClearFlags;
 
-pub const TruncatedFloat = packed struct(u24) {
+pub const TruncatedFloat = bitpack struct(u24) {
     value: u24,
 
     pub fn make(value: f32) TruncatedFloat {
@@ -239,42 +239,42 @@ pub const TruncatedFloat = packed struct(u24) {
     }
 };
 
-pub const EmptyArgument = packed struct(u24) {
+pub const EmptyArgument = bitpack struct(u24) {
     zero: u24 = 0,
 };
 
-pub const RawArgument = packed struct(u24) {
+pub const RawArgument = bitpack struct(u24) {
     value: u24 = 0,
 };
 
-pub const PointerArgument = packed struct(u24) {
+pub const PointerArgument = bitpack struct(u24) {
     low_bits: u24,
 };
 
-pub const BaseArgument = packed struct(u24) {
+pub const BaseArgument = bitpack struct(u24) {
     zero_b0_15: u16 = 0,
     high_bits: u5,
     zero_b21_23: u3 = 0,
 };
 
-pub const CountArgument = packed struct(u24) {
+pub const CountArgument = bitpack struct(u24) {
     count: u16,
     zero: u8 = 0,
 };
 
-pub const PrimitiveArgument = packed struct(u24) {
+pub const PrimitiveArgument = bitpack struct(u24) {
     count: u16,
     primitive: Primitive,
     zero: u5 = 0,
 };
 
-pub const BezierArgument = packed struct(u24) {
+pub const BezierArgument = bitpack struct(u24) {
     u_count: u8,
     v_count: u8,
     zero: u8 = 0,
 };
 
-pub const SplineArgument = packed struct(u24) {
+pub const SplineArgument = bitpack struct(u24) {
     u_count: u8,
     v_count: u8,
     u_edges: SplineEdges,
@@ -282,58 +282,58 @@ pub const SplineArgument = packed struct(u24) {
     zero: u4 = 0,
 };
 
-pub const SignalArgument = packed struct(u24) {
+pub const SignalArgument = bitpack struct(u24) {
     argument: u16,
     index: u8,
 };
 
-pub const EndArgument = packed struct(u24) {
+pub const EndArgument = bitpack struct(u24) {
     argument: u16 = 0,
     zero: u8 = 0,
 };
 
-pub const FinishArgument = packed struct(u24) {
+pub const FinishArgument = bitpack struct(u24) {
     id: u16 = 0,
     zero: u8 = 0,
 };
 
-pub const CoordinateArgument = packed struct(u24) {
+pub const CoordinateArgument = bitpack struct(u24) {
     x: u10,
     y: u10,
     zero: u4 = 0,
 };
 
-pub const BufferWidthArgument = packed struct(u24) {
+pub const BufferWidthArgument = bitpack struct(u24) {
     width: u16,
     high_bits: u8,
 };
 
-pub const TextureBufferWidthArgument = packed struct(u24) {
+pub const TextureBufferWidthArgument = bitpack struct(u24) {
     width: u16,
     high_bits: u5,
     zero: u3 = 0,
 };
 
-pub const TextureSizeArgument = packed struct(u24) {
+pub const TextureSizeArgument = bitpack struct(u24) {
     width_exp: u8,
     height_exp: u8,
     zero: u8 = 0,
 };
 
-pub const ClutModeArgument = packed struct(u24) {
+pub const ClutModeArgument = bitpack struct(u24) {
     pixel_format: u2,
     shift: u6,
     mask: u8,
     start: u8,
 };
 
-pub const RgbArgument = packed struct(u24) {
+pub const RgbArgument = bitpack struct(u24) {
     red: u8,
     green: u8,
     blue: u8,
 };
 
-pub const ClearArgument = packed struct(u24) {
+pub const ClearArgument = bitpack struct(u24) {
     enable: bool,
     zero_b1_7: u7 = 0,
     flags: ClearFlags,
@@ -564,7 +564,7 @@ pub const Command = union(Op) {
     trxsize: CoordinateArgument,
 };
 
-pub const RawCommand = packed struct(u32) {
+pub const RawCommand = bitpack struct(u32) {
     argument: u24,
     op: u8,
 };

@@ -89,7 +89,7 @@ pub const PartitionId = enum(u32) {
 };
 
 /// Packed bitfield helper for PspEventFlagWaitTypes.
-pub const EventFlagWaitMask = packed struct(u32) {
+pub const EventFlagWaitMask = bitpack struct(u32) {
     boolean_op: enum(u1) {
         @"and" = 0,
         @"or" = 1,
@@ -121,7 +121,7 @@ pub const ThreadAttributes = enum(u32) {
 };
 
 /// Packed bitfield helper for thread attributes.
-pub const ThreadAttributesMask = packed struct(u32) {
+pub const ThreadAttributesMask = bitpack struct(u32) {
     unused_b0_13: u14 = 0,
 
     vfpu: bool = false,

@@ -74,7 +74,7 @@ fn readSFO(allocator: std.mem.Allocator, io: std.Io, path: []const u8) !SFOStruc
     std.debug.assert(io_reader.seek == header.key_start);
 
     const key_len = header.data_start - header.key_start;
-    const key_pool = try io_reader.readAlloc(allocator, key_len);
+    const key_pool = try io_reader.readAllocAll(allocator, key_len);
     errdefer allocator.free(key_pool);
 
     const data_pool = try io_reader.allocRemaining(allocator, .unlimited);

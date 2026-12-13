@@ -297,7 +297,7 @@ ZIG_KEYWORDS = {
     "async", "await", "break", "callconv", "catch", "comptime", "const",
     "continue", "defer", "else", "enum", "error", "export", "extern", "fn",
     "for", "if", "inline", "linksection", "noalias", "noinline", "nosuspend",
-    "opaque", "or", "orelse", "packed", "pub", "resume", "return", "struct",
+    "opaque", "or", "orelse", "bitpack", "pub", "resume", "return", "struct",
     "suspend", "switch", "test", "threadlocal", "try", "type", "union",
     "unreachable", "usingnamespace", "var", "volatile", "while",
 }
